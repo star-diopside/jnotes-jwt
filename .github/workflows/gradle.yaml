@@ -28,5 +28,13 @@ jobs:
       - name: Run Docker
         run: docker compose -f docker/jnotes/compose.yaml up --build -d
 
+      - name: Generate test RSA key
+        run: |
+          mkdir ~/certs
+          openssl genrsa -out ~/certs/keypair.pem 2048
+          openssl rsa -in ~/certs/keypair.pem -pubout -out ~/certs/public.pem
+          openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in ~/certs/keypair.pem -out ~/certs/private.pem
+          rm ~/certs/keypair.pem
+
       - name: Build with Gradle Wrapper
         run: ./gradlew build

@@ -1,0 +1,19 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: true
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+  servlet:
+    multipart:
+      max-file-size: 1GB
+      max-request-size: 1GB
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${app.jwt.public-key}

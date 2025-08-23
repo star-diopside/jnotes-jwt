@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/test_jnotesdb
+    username: jnotes
+    password: jnotes
+
+app:
+  jwt:
+    public-key: file:${user.home}/certs/public.pem
+    private-key: file:${user.home}/certs/private.pem
+    issuer: http://localhost:8090
+    expiry-period: 1h

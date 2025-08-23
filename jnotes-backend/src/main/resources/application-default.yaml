@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jnotesdb
+    username: jnotes
+    password: jnotes
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  devtools:
+    livereload:
+      port: 35730
+
+server:
+  port: 8081
+
+logging:
+  level:
+    web: DEBUG
+    sql: DEBUG
+    jp.gr.java_conf.stardiopside.jnotes: DEBUG
+
+app:
+  jwt:
+    public-key: file:${user.home}/certs/public.pem
+    private-key: file:${user.home}/certs/private.pem
+    issuer: http://localhost:8090
+    expiry-period: 1h

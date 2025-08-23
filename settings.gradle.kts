@@ -1,2 +1,4 @@
 rootProject.name = "jnotes"
-include("jnotes-app")
+include("jnotes-core")
+include("jnotes-backend")
+include("jnotes-frontend")

@@ -1,11 +1,15 @@
 plugins {
     java
-    id("org.springframework.boot") version "3.5.4" apply false
+    checkstyle
+    id("com.github.spotbugs") version "6.3.0"
+    id("org.springframework.boot") version "3.5.5" apply false
     id("io.spring.dependency-management") version "1.1.7"
 }
 
 subprojects {
     apply(plugin = "java")
+    apply(plugin = "checkstyle")
+    apply(plugin = "com.github.spotbugs")
     apply(plugin = "io.spring.dependency-management")
 
     group = "jp.gr.java_conf.stardiopside"
@@ -26,5 +30,25 @@ subprojects {
         annotationProcessor("org.projectlombok:lombok")
         testCompileOnly("org.projectlombok:lombok")
         testAnnotationProcessor("org.projectlombok:lombok")
+    }
+
+    checkstyle {
+        isIgnoreFailures = true
+    }
+
+    spotbugs {
+        ignoreFailures = true
+    }
+
+    tasks.withType<JavaCompile> {
+        options.compilerArgs.add("-parameters")
+    }
+
+    tasks.withType<Test> {
+        useJUnitPlatform()
+    }
+
+    tasks.spotbugsMain {
+        reports.create("html")
     }
 }

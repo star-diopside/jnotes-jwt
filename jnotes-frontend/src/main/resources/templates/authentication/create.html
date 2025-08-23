@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+  <link href="../../static/css/layout.css" rel="stylesheet" th:href="@{/css/layout.css}" />
+  <link href="../../static/css/authentication/create.css" rel="stylesheet" th:href="@{/css/authentication/create.css}" />
+  <title>Notes - Sign in</title>
+</head>
+<body>
+  <div class="container">
+    <h1 class="pb-2 mt-4 mb-4 border-bottom">Sign in</h1>
+    <div th:if="${error}" th:text="${error}" class="alert alert-danger" role="alert">エラーメッセージ</div>
+    <form th:action="@{/login}" th:method="post" action="../home/index.html" role="form">
+      <div class="mb-3">
+        <input type="text" class="form-control" id="username" name="username" placeholder="Username">
+      </div>
+      <div class="mb-3">
+        <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+      </div>
+      <div class="mt-4 d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
