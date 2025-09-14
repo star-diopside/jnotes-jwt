@@ -77,7 +77,7 @@ public class UsersController {
         }
 
         try {
-            var user = userService.create(UserDto.builder()
+            var user = userService.save(UserDto.builder()
                     .username(form.getUsername())
                     .rawPassword(form.getPassword())
                     .enabled(form.getEnabled())

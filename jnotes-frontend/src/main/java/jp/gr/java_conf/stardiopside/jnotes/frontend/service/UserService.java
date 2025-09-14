@@ -10,7 +10,7 @@ public interface UserService {
 
     UserDto find(Long id);
 
-    UserDto create(UserDto user);
+    UserDto save(UserDto user);
 
     UserDto update(UserDto user);
 

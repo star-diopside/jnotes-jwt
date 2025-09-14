@@ -37,11 +37,11 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public TodoDto update(TodoDto todo) {
-        return todoRestService.update(todo.getId(), todo);
+        return todoRestService.update(todo);
     }
 
     @Override
     public void delete(TodoDto todo) {
-        todoRestService.delete(todo.getId(), todo);
+        todoRestService.delete(todo);
     }
 }

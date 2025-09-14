@@ -29,10 +29,10 @@ public interface TodoRestService {
     @PostExchange
     TodoDto save(@RequestBody TodoDto todo);
 
-    @PutExchange("/{id}")
-    TodoDto update(@PathVariable Long id, @RequestBody TodoDto todo);
+    @PutExchange
+    TodoDto update(@RequestBody TodoDto todo);
 
-    @DeleteExchange("/{id}")
-    void delete(@PathVariable Long id, @RequestBody TodoDto todo);
+    @DeleteExchange
+    void delete(@RequestBody TodoDto todo);
 
 }

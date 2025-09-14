@@ -59,15 +59,13 @@ public class TodosController {
         return todoService.save(todo);
     }
 
-    @PutMapping("/{id}")
-    public Todo update(@PathVariable Long id, @RequestBody Todo todo) {
-        todo.setId(id);
+    @PutMapping
+    public Todo update(@RequestBody Todo todo) {
         return todoService.save(todo);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id, @RequestBody Todo todo) {
-        todo.setId(id);
+    @DeleteMapping
+    public void delete(@RequestBody Todo todo) {
         todoService.delete(todo);
     }
 }
