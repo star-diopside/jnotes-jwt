@@ -1,13 +1,20 @@
 package jp.gr.java_conf.stardiopside.jnotes.core.dto;
 
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@ToString(exclude = {"password", "rawPassword"})
 @Builder
 public class UserDto {
 
@@ -31,6 +38,6 @@ public class UserDto {
 
     private Integer version;
 
-    private List<String> authorities;
+    private List<String> roles;
 
 }

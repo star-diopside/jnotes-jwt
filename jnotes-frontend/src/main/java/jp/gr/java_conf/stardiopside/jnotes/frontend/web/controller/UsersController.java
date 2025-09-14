@@ -81,7 +81,7 @@ public class UsersController {
                     .username(form.getUsername())
                     .rawPassword(form.getPassword())
                     .enabled(form.getEnabled())
-                    .authorities(form.getRoles().stream().map(Enum::name).toList())
+                    .roles(form.getRoles().stream().map(Enum::name).toList())
                     .build());
             redirectAttributes.addFlashAttribute("success",
                     messages.getMessage("messages.success-create", locale));

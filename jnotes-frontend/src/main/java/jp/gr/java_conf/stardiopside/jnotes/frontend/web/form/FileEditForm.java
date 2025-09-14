@@ -2,6 +2,7 @@ package jp.gr.java_conf.stardiopside.jnotes.frontend.web.form;
 
 import jp.gr.java_conf.stardiopside.jnotes.core.dto.FileDto;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.multipart.MultipartFile;
@@ -9,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDateTime;
 
 @Data
+@NoArgsConstructor
 public class FileEditForm {
 
     private @Nullable MultipartFile file;
@@ -34,7 +36,6 @@ public class FileEditForm {
     private Integer fileInfoVersion;
 
     private Integer fileDataVersion;
-
 
     public FileEditForm(FileDto file) {
         id = file.getId();

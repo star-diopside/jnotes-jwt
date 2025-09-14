@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import jp.gr.java_conf.stardiopside.jnotes.core.dto.UserDto;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.jspecify.annotations.Nullable;
 
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Data
+@NoArgsConstructor
 @ToString(exclude = {"password", "confirmPassword"})
 public class UserEditForm implements Serializable {
 
@@ -46,7 +48,7 @@ public class UserEditForm implements Serializable {
         createdAt = user.getCreatedAt();
         updatedAt = user.getUpdatedAt();
         version = user.getVersion();
-        roles = user.getAuthorities().stream()
+        roles = user.getRoles().stream()
                 .map(UserRole::valueOf)
                 .toList();
     }
@@ -58,7 +60,7 @@ public class UserEditForm implements Serializable {
                 .rawPassword(password)
                 .enabled(enabled)
                 .version(Objects.requireNonNull(version))
-                .authorities(roles.stream().map(Enum::name).toList())
+                .roles(roles.stream().map(Enum::name).toList())
                 .build();
     }
 }
