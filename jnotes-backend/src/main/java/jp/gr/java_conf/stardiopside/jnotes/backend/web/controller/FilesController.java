@@ -5,10 +5,10 @@ import jp.gr.java_conf.stardiopside.jnotes.backend.data.entity.FileInfo;
 import jp.gr.java_conf.stardiopside.jnotes.backend.service.FileService;
 import jp.gr.java_conf.stardiopside.jnotes.backend.web.form.FileCreateForm;
 import jp.gr.java_conf.stardiopside.jnotes.backend.web.form.FileEditForm;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
-import org.springframework.context.MessageSource;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
@@ -17,7 +17,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.InvalidMediaTypeException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,24 +26,21 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
-@Controller
+@RestController
 @RequestMapping("/files")
+@RequiredArgsConstructor
 @Slf4j
 public class FilesController {
 
     private final FileService fileService;
     private final MessageSourceAccessor messages;
-
-    public FilesController(FileService fileService, MessageSource messageSource) {
-        this.fileService = fileService;
-        this.messages = new MessageSourceAccessor(messageSource);
-    }
 
     @GetMapping
     public ModelAndView index() {
